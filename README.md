@@ -4,7 +4,7 @@
 
 | Field | Details |
 | :--- | :--- |
-| **Student Name** | `[Add your full name]` |
+| **Student Name** | Allen Thula |
 | **Course & Semester** | Programming 3 (`243-CD3-HR`) — Fall 2026 |
 | **Board & Framework** | ESP32-S3-DevKitC-1, ESP-IDF, C, FreeRTOS |
 
@@ -43,7 +43,6 @@ Keep the ESP32 I²C side at 3.3 V. Do not connect a 5 V pull-up directly to an E
 
 ## 5. Circuit Photo
 
-Add a clear photo of the completed breadboard circuit to `images/circuit.jpg` and update the link if the filename differs.
 
 ![Working breadboard circuit](images/circuit.jpg)
 
@@ -56,7 +55,8 @@ Record a 30–60 second demonstration showing:
 3. Correct PIN, green LED, access-granted message, and MPU-6050 readings on the LCD and serial monitor.
 4. Return to the password prompt.
 
-- **Demo video link:** `[Add a shareable video link]`
+- Demo video link: https://youtube.com/shorts/6NxFTPWEpeQ?feature=share
+  
 
 ## 7. Build and Flash
 
