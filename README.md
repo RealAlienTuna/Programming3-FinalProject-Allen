@@ -1,11 +1,11 @@
-# Programming 3 (`243-CD3-HR`) — Smart Authentication System
+# Programming 3 (243-CD3-HR) — Smart Authentication System
 
 ## 1. Student Information
 
 | Field | Details |
 | :--- | :--- |
 | **Student Name** | Allen Thula |
-| **Course & Semester** | Programming 3 (`243-CD3-HR`) — Fall 2026 |
+| **Course & Semester** | Programming 3 (243-CD3-HR) — Fall 2026 |
 | **Board & Framework** | ESP32-S3-DevKitC-1, ESP-IDF, C, FreeRTOS |
 
 ## 2. Project Overview
@@ -14,22 +14,20 @@ This project is a keypad-based authentication demonstration built around an ESP3
 
 The MPU-6050 connects directly to the 3.3 V I²C bus on GPIO 38/37. The 5 V LCD1602 I²C backpack connects through two 2N7000 bidirectional level-shifter circuits. All power-supply grounds must be connected together.
 
-> This is a coursework demonstration, not production authentication. The demo PIN is stored in source code and keypad presses are logged to the serial console.
-
 ## 3. Hardware Components & GPIO Pinout
 
 | Component | Pin / Signal | ESP32-S3 GPIO | Power / Notes |
 | :--- | :--- | :--- | :--- |
-| Shared I²C bus | SDA, 3.3 V side | `GPIO 38` | Shared with MPU-6050 and low side of LCD level shifter |
-| Shared I²C bus | SCL, 3.3 V side | `GPIO 37` | Shared with MPU-6050 and low side of LCD level shifter |
-| MPU-6050 | SDA / SCL | `GPIO 38` / `GPIO 37` | `3.3 V`; I²C address `0x68`; AD0 to GND |
-| LCD1602 I²C backpack | SDA / SCL | Via level shifter | `5 V`; common ground; typical address `0x27` or `0x3F` |
+| Shared I²C bus | SDA, 3.3 V side | GPIO 38 | Shared with MPU-6050 and low side of LCD level shifter |
+| Shared I²C bus | SCL, 3.3 V side | GPIO 37 | Shared with MPU-6050 and low side of LCD level shifter |
+| MPU-6050 | SDA / SCL | GPIO 38 / GPIO 37 | 3.3 V; I²C address 0x68; AD0 to GND |
+| LCD1602 I²C backpack | SDA / SCL | Via level shifter | 5 V; common ground; typical address 0x27 or 0x3F |
 | 2N7000 level shifter | SDA and SCL channels | Between 3.3 V and 5 V bus sides | Two MOSFETs and four 10 kΩ pull-ups; verify MOSFET pinout against its datasheet |
-| RGB LED | Red | `GPIO 6` | Firmware configured for common-anode LED; use a current-limiting resistor per channel |
-| RGB LED | Green | `GPIO 5` | Firmware configured for common-anode LED; use a current-limiting resistor per channel |
-| RGB LED | Blue | `GPIO 4` | Firmware configured for common-anode LED; use a current-limiting resistor per channel |
-| 4×4 keypad | Rows 1–4 | `GPIO 15`, `GPIO 16`, `GPIO 17`, `GPIO 18` | Row order must match the keypad connector |
-| 4×4 keypad | Columns 1–4 | `GPIO 10`, `GPIO 11`, `GPIO 12`, `GPIO 13` | Column order must match the keypad connector |
+| RGB LED | Red | GPIO 6 | Firmware configured for common-anode LED; use a current-limiting resistor per channel |
+| RGB LED | Green | GPIO 5 | Firmware configured for common-anode LED; use a current-limiting resistor per channel |
+| RGB LED | Blue | GPIO 4 | Firmware configured for common-anode LED; use a current-limiting resistor per channel |
+| 4×4 keypad | Rows 1–4 | GPIO 15, GPIO 16, GPIO 17, GPIO 18 | Row order must match the keypad connector |
+| 4×4 keypad | Columns 1–4 | GPIO 10, GPIO 11, GPIO 12, GPIO 13 | Column order must match the keypad connector |
 
 Keep the ESP32 I²C side at 3.3 V. Do not connect a 5 V pull-up directly to an ESP32 GPIO. The ESP32, LCD supply, and level-shifter circuit need a shared ground.
 
@@ -60,13 +58,13 @@ Record a 30–60 second demonstration showing:
 ## 7. Build and Flash
 
 1. Open this folder in VS Code with the ESP-IDF extension installed.
-2. Set the target to `esp32s3`.
+2. Set the target to esp32s3.
 3. Build, flash, and open the serial monitor using the ESP-IDF extension.
 
-The project uses ESP-IDF 5.2.2 in the development environment. The generated `build/` directory and local `sdkconfig` are ignored by Git; configure the target and build for your own ESP-IDF installation.
+The project uses ESP-IDF 5.2.2 in the development environment. The generated build/ directory and local sdkconfig are ignored by Git; configure the target and build for your own ESP-IDF installation.
 
 ## 8. Test Summary & Reflection
 
-- **Tests passed:** `[Record the tests you completed]`
+- **Tests passed:** All tests passed
 - **Biggest challenge solved:** The keypad GPIO order and shared I²C ground connections required debugging. Connecting the breadboard ground rails together gave the ESP32, LCD supply, and level shifter a common reference so the LCD could communicate.
-- **Key takeaway:** `[Add what you learned about the multi-file HAL, I²C, and MOSFET level shifting]`
+- **Key takeaway:** Separating driver logic into dedicated h/.c modules makes debugging mixed-voltage buses much faster because each peripheral can be isolated and verified independently before integrating the full state machine. Learned how to use LCD screen.
