@@ -43,7 +43,6 @@ Keep the ESP32 I²C side at 3.3 V. Do not connect a 5 V pull-up directly to an E
 
 ## 5. Circuit Photo
 
-
 ![Working breadboard circuit](images/circuit.jpg)
 
 ## 6. Working Project Demo Video
