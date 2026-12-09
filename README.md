@@ -33,11 +33,11 @@ Keep the ESP32 I²C side at 3.3 V. Do not connect a 5 V pull-up directly to an E
 
 ## 4. Firmware Architecture
 
-- `main/main.c` — Startup, PIN-entry loop, password masking, access result, and sensor display sequence.
-- `main/io_hal.h` and `main/io_hal.c` — GPIO setup, 4×4 keypad scanning and debounce, and RGB LED helpers.
-- `main/i2c_devices.h` and `main/i2c_devices.c` — Shared I²C setup and scan, LCD1602 backpack driver, and MPU-6050 initialization and readings.
-- `main/CMakeLists.txt` — Registers the project source files and ESP-IDF component dependencies.
-- `CMakeLists.txt` — ESP-IDF project configuration.
+- main/main.c — Startup, PIN-entry loop, password masking, access result, and sensor display sequence.
+- main/io_hal.h and main/io_hal.c — GPIO setup, 4×4 keypad scanning and debounce, and RGB LED helpers.
+- main/i2c_devices.h and main/i2c_devices.c — Shared I²C setup and scan, LCD1602 backpack driver, and MPU-6050 initialization and readings.
+- main/CMakeLists.txt — Registers the project source files and ESP-IDF component dependencies.
+- CMakeLists.txt — ESP-IDF project configuration.
 
 ## 5. Circuit Photo
 
